@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z.B Easy Income</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e, #0d47a1, #1565c0);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* হেডার */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ffffff, #bbdefb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* সোশ্যাল গ্রিড */
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        @media (min-width: 768px) {
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* সোশ্যাল কার্ড */
+        .social-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: 100%;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 42px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-card:hover .social-icon {
+            transform: scale(1.1);
+        }
+        
+        /* আইকন কালার */
+        .telegram-icon {
+            background: linear-gradient(135deg, #0088cc, #006699);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.4);
+        }
+        
+        .tiktok-icon {
+            background: linear-gradient(135deg, #000000, #25F4EE, #FE2C55);
+            box-shadow: 0 8px 20px rgba(254, 44, 85, 0.4);
+        }
+        
+        .youtube-icon {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+        }
+        
+        .facebook-icon {
+            background: linear-gradient(135deg, #1877F2, #0A5BC4);
+            box-shadow: 0 8px 20px rgba(24, 119, 242, 0.4);
+        }
+        
+        .social-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .social-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.5;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 14px 35px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            width: fit-content;
+        }
+        
+        .telegram-btn {
+            background: linear-gradient(to right, #0088cc, #006699);
+            color: white;
+        }
+        
+        .tiktok-btn {
+            background: linear-gradient(to right, #000000, #25F4EE);
+            color: white;
+        }
+        
+        .youtube-btn {
+            background: linear-gradient(to right, #FF0000, #CC0000);
+            color: white;
+        }
+        
+        .facebook-btn {
+            background: linear-gradient(to right, #1877F2, #0A5BC4);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn i {
+            font-size: 18px;
+        }
+        
+        /* ফুটার */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+        }
+        
+        .developer-name {
+            color: #bbdefb;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        /* রেস্পন্সিভ */
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 32px;
+            }
+            
+            .social-card {
+                padding: 25px 20px;
+            }
+            
+            .social-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 36px;
+            }
+            
+            .social-title {
+                font-size: 22px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- হেডার -->
+        <div class="header">
+            <h1 class="main-title">Z.B Easy Income</h1>
+            <p class="subtitle">সোশ্যাল মিডিয়া প্ল্যাটফর্মে সহজ আয়ের সুযোগ</p>
+        </div>
+        
+        <!-- সোশ্যাল মিডিয়া গ্রিড -->
+        <div class="social-grid">
+            <!-- টেলিগ্রাম ১ -->
+            <div class="social-card">
+                <div class="social-icon telegram-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <h3 class="social-title">Telegram</h3>
+                <p class="social-text">Join Now - আমাদের টেলিগ্রাম কমিউনিটিতে যোগ দিন</p>
+                <a href="https://t.me/adambhai75" target="_blank" class="btn telegram-btn">
+                    <i class="fab fa-telegram"></i> Join Now
+                </a>
+            </div>
+            
+            <!-- টিকটক -->
+            <div class="social-card">
+                <div class="social-icon tiktok-icon">
+                    <i class="fab fa-tiktok"></i>
+                </div>
+                <h3 class="social-title">TikTok</h3>
+                <p class="social-text">Play Now - টিকটকে ভিডিও দেখে আয় করুন</p>
+                <a href="#" target="_blank" class="btn tiktok-btn">
+                    <i class="fab fa-tiktok"></i> Play Now
+                </a>
+            </div>
+            
+            <!-- ইউটিউব -->
+            <div class="social-card">
+                <div class="social-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3 class="social-title">YouTube</h3>
+                <p class="social-text">Watch Now - ইউটিউবে ভিডিও দেখে আয় করুন</p>
+                <a href="#" target="_blank" class="btn youtube-btn">
+                    <i class="fab fa-youtube"></i> Watch Now
+                </a>
+            </div>
+            
+            <!-- ফেসবুক -->
+            <div class="social-card">
+                <div class="social-icon facebook-icon">
+                    <i class="fab fa-facebook"></i>
+                </div>
+                <h3 class="social-title">Facebook</h3>
+                <p class="social-text">Connect Now - ফেসবুকে কানেক্ট করে আয় করুন</p>
+                <a href="#" target="_blank" class="btn facebook-btn">
+                    <i class="fab fa-facebook"></i> Connect Now
+                </a>
+            </div>
+            
+            <!-- টেলিগ্রাম ২ (অতিরিক্ত) -->
+            <div class="social-card">
+                <div class="social-icon telegram-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <h3 class="social-title">Telegram Channel</h3>
+                <p class="social-text">Join Channel - আমাদের আপডেট পেতে চ্যানেল জয়েন করুন</p>
+                <a href="#" target="_blank" class="btn telegram-btn">
+                    <i class="fab fa-telegram"></i> Join Channel
+                </a>
+            </div>
+            
+            <!-- আরেকটি (ঐচ্ছিক) -->
+            <div class="social-card">
+                <div class="social-icon" style="background: linear-gradient(135deg, #8a2be2, #4b0082);">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <h3 class="social-title">More Platforms</h3>
+                <p class="social-text">Coming Soon - শীঘ্রই আরও প্ল্যাটফর্ম যোগ করা হবে</p>
+                <button class="btn" style="background: linear-gradient(to right, #8a2be2, #4b0082); color: white;">
+                    <i class="fas fa-clock"></i> Coming Soon
+                </button>
+            </div>
+        </div>
+        
+        <!-- ফুটার -->
+        <div class="footer">
+            <p>Developed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> by <span class="developer-name">Bellal</span></p>
+            <p>Z.B Easy Income &copy; 2025 - All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+        // হোভার এফেক্ট আরও মসৃণ করার জন্য
+        document.querySelectorAll('.social-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // ফাঁকা লিংকগুলোর জন্য এলার্ট
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('লিংকটি শীঘ্রই যোগ করা হবে!');
+            });
+        });
+    </script>
+</body>
+</html>
